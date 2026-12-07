@@ -1,0 +1,31 @@
+.tela-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.tela-login ion-card {
+    --background: #000000;
+    color: #0c055d;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+}
+
+.tela-login ion-item {
+    --background: #000000 !important;
+    --color: #ffffff !important;
+    --highlight-color-focused: #3880ff;
+}
+
+
+.tela-login ion-input {
+    --color: #000000 !important;
+    --placeholder-color: #770a0a !important;
+}
+
+.btn-login {
+    --background: #2c1b9a !important;   
+    --color: #ffffff !important;
+}
