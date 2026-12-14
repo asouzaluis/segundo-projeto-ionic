@@ -1,0 +1,10 @@
+.container-cadastrados {
+  padding: 16px;
+}
+
+.container-cadastrados ion-card {
+  --background: #1e1e1e;
+  color: #ffffff;
+  margin-bottom: 16px;
+  border-radius: 10px;
+}

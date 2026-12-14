@@ -7,6 +7,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import Menu from './components/Menu';
 import Page from './pages/Page';
+import Cadastrados from './pages/Cadastrados';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -52,6 +53,7 @@ const App: React.FC = () => {
             <Route path="/loader" element={<Loader />} />
             <Route path="/login"  element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/cadastrados" element={<Cadastrados />} />
           </IonRouterOutlet>
         </IonSplitPane>
       </IonReactRouter>

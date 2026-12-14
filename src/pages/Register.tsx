@@ -1,9 +1,40 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonItem, IonInput, IonButton, IonButtons, IonBackButton } from '@ionic/react';
+import React, { useState } from 'react';
+import { 
+  IonContent, IonHeader, IonPage, IonTitle, IonToolbar, 
+  IonCard, IonCardHeader, IonCardTitle, IonCardContent, 
+  IonItem, IonInput, IonButton, IonButtons, IonBackButton, IonText 
+} from '@ionic/react';
+import { useNavigate } from 'react-router-dom';
+import { saveRegistration } from '../data/registrationStorage';
 import './Register.css';
 
-const Register: React.FC = () => { 
-    return (
-        <IonPage>
+const Register: React.FC = () => {
+  const navigate = useNavigate();
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
+  const [passwordConfirmation, setPasswordConfirmation] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (password !== passwordConfirmation) {
+      setPasswordError('As senhas não coincidem!');
+      return;
+    }
+
+    setPasswordError('');
+
+    saveRegistration({ name, email, phone });
+
+    navigate('/cadastrados');
+  };
+
+  return (
+    <IonPage>
       <IonHeader>
         <IonToolbar color="dark">
           <IonButtons slot="start">
@@ -21,68 +52,85 @@ const Register: React.FC = () => {
             </IonCardHeader>
 
             <IonCardContent>
-              {/* Campo Nome */}
-              <IonItem>
-                <IonInput 
-                  label="Nome Completo" 
-                  labelPlacement="floating" 
-                  type="text" 
-                  placeholder="Insira seu nome" 
-                />
-              </IonItem>
+              <form onSubmit={handleSubmit}>
+                <IonItem>
+                  <IonInput 
+                    label="Nome Completo" 
+                    labelPlacement="floating" 
+                    type="text" 
+                    placeholder="Insira seu nome" 
+                    required 
+                    value={name} 
+                    onIonInput={(e) => setName(e.detail.value ?? '')} 
+                  />
+                </IonItem>
 
-              {/* Campo E-mail */}
-              <IonItem>
-                <IonInput 
-                  label="E-mail" 
-                  labelPlacement="floating" 
-                  type="email" 
-                  placeholder="Insira seu e-mail" 
-                />
-              </IonItem>
+                <IonItem>
+                  <IonInput 
+                    label="E-mail" 
+                    labelPlacement="floating" 
+                    type="email" 
+                    placeholder="Insira seu e-mail" 
+                    required 
+                    value={email} 
+                    onIonInput={(e) => setEmail(e.detail.value ?? '')} 
+                  />
+                </IonItem>
 
-              {/* Campo Telefone */}
-              <IonItem>
-                <IonInput 
-                  label="Telefone" 
-                  labelPlacement="floating" 
-                  type="tel" 
-                  placeholder="(00) 00000-0000" 
-                />
-              </IonItem>
+                <IonItem>
+                  <IonInput 
+                    label="Telefone" 
+                    labelPlacement="floating" 
+                    type="tel" 
+                    placeholder="(00) 00000-0000" 
+                    required 
+                    value={phone} 
+                    onIonInput={(e) => setPhone(e.detail.value ?? '')} 
+                  />
+                </IonItem>
 
-              {/* Campo Senha */}
-              <IonItem>
-                <IonInput 
-                  label="Senha" 
-                  labelPlacement="floating" 
-                  type="password" 
-                  placeholder="Insira a senha" 
-                />
-              </IonItem>
+                <IonItem>
+                  <IonInput 
+                    label="Senha" 
+                    labelPlacement="floating" 
+                    type="password" 
+                    placeholder="Insira a senha" 
+                    required 
+                    value={password} 
+                    onIonInput={(e) => setPassword(e.detail.value ?? '')} 
+                  />
+                </IonItem>
 
-              {/* Campo Confirme sua Senha */}
-              <IonItem>
-                <IonInput 
-                  label="Confirme sua Senha" 
-                  labelPlacement="floating" 
-                  type="password" 
-                  placeholder="Confirme a senha" 
-                />
-              </IonItem>
+                <IonItem>
+                  <IonInput 
+                    label="Confirme sua Senha" 
+                    labelPlacement="floating" 
+                    type="password" 
+                    placeholder="Confirme a senha" 
+                    required 
+                    value={passwordConfirmation} 
+                    onIonInput={(e) => setPasswordConfirmation(e.detail.value ?? '')} 
+                  />
+                </IonItem>
 
-              {/* Botão de Confirmação */}
-              <IonItem lines="none">
-                <IonButton expand="full" color="success">
-                  Confirmar Cadastro
-                </IonButton>
-              </IonItem>
+                {passwordError && (
+                  <IonItem lines="none">
+                    <IonText color="danger">{passwordError}</IonText>
+                  </IonItem>
+                )}
+
+                <IonItem lines="none">
+                  <IonButton expand="full" color="success" type="submit">
+                    Confirmar Cadastro
+                  </IonButton>
+                </IonItem>
+              </form>
             </IonCardContent>
           </IonCard>
         </div>
       </IonContent>
     </IonPage>
-      ); 
-    }; 
-    
-    export default Register;
+  );
+};
+
+export default Register;
